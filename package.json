@@ -1,0 +1,11 @@
+{
+  "name": "griffin-lead-funnel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Griffin Outdoor Living lead funnel: landing page -> monday Leads board + Resend email sequence",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test test/funnel.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
