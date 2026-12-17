@@ -82,9 +82,12 @@ test('live mode creates monday item + update and sends Resend emails', async () 
   assert.strictEqual(mon.length, 2);
   const cols = JSON.parse(mon[0].body.variables.cols);
   assert.deepStrictEqual(cols.lead_status, { label: 'New Lead' });
-  assert.deepStrictEqual(cols.color_mkyb8krc, { label: 'Facebook ads' });
+  assert.deepStrictEqual(cols.dropdown_mkmam0v6, { labels: ['Facebook'] });
+  assert.deepStrictEqual(cols.dropdown_mkmaaxss, { labels: ['Deck'] });
+  assert.strictEqual(cols.text_mm7trz, 'winter-promo');
+  assert.strictEqual(cols.text_mm1726wa, '30301');
   assert.strictEqual(cols.lead_phone.phone, '15551234567');
-  assert.strictEqual(mon[0].body.variables.board, '18439517521');
+  assert.strictEqual(mon[0].body.variables.board, '8231609872');
   assert.match(mon[1].body.variables.body, /winter-promo/);
 
   const em = calls.filter((c) => c.url.includes('resend'));
@@ -105,4 +108,12 @@ test('monday failure still sends the team alert', async () => {
   await makeHandler({ cfg, fetchImpl, log: quiet })(fakeReq(good), res);
   assert.strictEqual(res.statusCode, 200);
   assert.ok(sent.some((m) => m.subject.startsWith('New lead')));
+});
+
+test('instagram utm_source maps to Instagram lead source', () => {
+  const { buildColumnValues } = require('../lib/monday');
+  const lead = validateLead({ ...good, utm_source: 'ig' }).lead;
+  const v = buildColumnValues(lead, load({}), new Date('2026-12-17T21:00:00Z'));
+  assert.deepStrictEqual(v.dropdown_mkmam0v6, { labels: ['Instagram'] });
+  assert.deepStrictEqual(v.date_mm5wg4pk, { date: '2026-12-17', time: '21:00:00' });
 });

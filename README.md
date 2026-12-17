@@ -4,8 +4,8 @@ Replaces the ClickFunnels funnel for Facebook/Instagram ads:
 
 1. **Landing page** (`public/index.html`) with the lead form. Captures UTMs and `fbclid` from the ad click.
 2. **Form handler** (`api/lead.js`) that:
-   - creates a lead on monday **CRM > Leads** (board `18439517521`, group "New Leads") with Status = New Lead, Lead Source = Facebook ads, email, phone and today's date;
-   - posts the project type, ZIP, timeline, budget, notes and ad tracking as an update on that lead (no board columns are added or changed);
+   - creates a lead on monday **CRM > Leads** (board `8231609872`, group "New Leads") with Status New Lead, Lead Source Facebook/Instagram, Project Type, email, phone, ZIP, Lead Received time, Lead Quality Pending and the UTM columns;
+   - posts timeline, budget, notes and fbclid as an update on that lead (no columns or labels are added);
    - sends a team alert email and the customer email sequence through Resend.
 3. **Thank-you page** (`public/thank-you.html`) that fires the Meta Pixel `Lead` event.
 
