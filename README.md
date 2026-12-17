@@ -22,6 +22,8 @@ Replaces the ClickFunnels funnel for Facebook/Instagram ads:
 Follow-ups are scheduled with Resend's `scheduled_at`, so there's no cron or database. Scheduled emails can be cancelled in the Resend dashboard if a lead books.
 
 ## Safety switches
+(Test mode since Dec 17 2026: DRY_RUN=false with TEST_EMAIL_OVERRIDE set in Vercel, so every customer email goes to the owner.)
+
 - `DRY_RUN=true` (the default): nothing is written to monday and no email is sent; everything is logged.
 - `TEST_EMAIL_OVERRIDE=you@...`: with real keys, every customer email goes to you instead of the lead.
 - Hidden honeypot field drops bot submissions.
