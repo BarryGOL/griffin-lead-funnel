@@ -38,7 +38,7 @@ npm test                # 7 tests, mocks monday + Resend
 Import the folder as a Vercel project (no framework). `public/` is served as the site and `api/lead.js` becomes `/api/lead`. Set the variables from `.env.example` in Vercel's settings. Works the same on Netlify Functions or any Node host with small changes.
 
 ## Before go-live
-- Replace the placeholder project photos, reviews and `PIXEL_ID`.
+- Replace the placeholder reviews and `PIXEL_ID`.
 - Verify the sending domain in Resend; set `EMAIL_FROM`, `RESEND_API_KEY`, `INTERNAL_NOTIFY_TO`.
 - Create a monday API token and set `MONDAY_API_TOKEN`.
 - Test with `DRY_RUN=false` + `TEST_EMAIL_OVERRIDE`, then remove the override.
