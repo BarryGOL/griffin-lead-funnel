@@ -7,7 +7,7 @@
 <meta name="description" content="Custom decks, covered patios and screened porches. Book a free on-site design consultation with Griffin Outdoor Living.">
 <!-- Meta Pixel: replace PIXEL_ID before go-live -->
 <script>
-  window.META_PIXEL_ID = 'PIXEL_ID';
+  window.META_PIXEL_ID = '1753182275764540';
   if (window.META_PIXEL_ID !== 'PIXEL_ID') {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', window.META_PIXEL_ID); fbq('track', 'PageView');
@@ -184,6 +184,7 @@ form.addEventListener('submit', async (e) => {
     const json = await res.json().catch(() => ({}));
     if (res.ok && json.ok) {
       sessionStorage.setItem('lead_first_name', data.first_name || '');
+      if (json.submissionId) sessionStorage.setItem('lead_event_id', json.submissionId);
       location.href = '/thank-you' + (location.search || '');
       return;
     }
