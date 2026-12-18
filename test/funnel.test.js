@@ -127,8 +127,7 @@ test('google ads click maps to Google Ad source and keeps gclid + keyword', () =
   assert.strictEqual(v.text_mm7t56dz, '12345');
   assert.ok(buildUpdateBody(lead).includes('gclid: Cj0KCQ-test'));
   assert.ok(buildUpdateBody(lead).includes('utm_term: deck builder'));
-  // Optional gclid column only when configured.
-  assert.ok(!Object.values(v).includes('Cj0KCQ-test'));
-  const v2 = buildColumnValues(lead, load({ MONDAY_GCLID_COLUMN: 'text_gclid' }), new Date());
-  assert.strictEqual(v2.text_gclid, 'Cj0KCQ-test');
+  assert.strictEqual(v.text_mma5mbj8, 'Cj0KCQ-test');
+  const fb = buildColumnValues(validateLead(good).lead, load({}), new Date());
+  assert.ok(!('text_mma5mbj8' in fb));
 });
