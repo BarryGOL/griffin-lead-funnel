@@ -117,3 +117,18 @@ test('instagram utm_source maps to Instagram lead source', () => {
   assert.deepStrictEqual(v.dropdown_mkmam0v6, { labels: ['Instagram'] });
   assert.deepStrictEqual(v.date_mm5wg4pk, { date: '2026-12-17', time: '21:00:00' });
 });
+
+test('google ads click maps to Google Ad source and keeps gclid + keyword', () => {
+  const { buildColumnValues, buildUpdateBody } = require('../lib/monday');
+  const lead = validateLead({ ...good, fbclid: undefined, utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'search_south_denver_decks', utm_content: '12345', utm_term: 'deck builder', gclid: 'Cj0KCQ-test' }).lead;
+  const v = buildColumnValues(lead, load({}), new Date());
+  assert.deepStrictEqual(v.dropdown_mkmam0v6, { labels: ['Google Ad'] });
+  assert.strictEqual(v.text_mm7tn7pp, 'google');
+  assert.strictEqual(v.text_mm7t56dz, '12345');
+  assert.ok(buildUpdateBody(lead).includes('gclid: Cj0KCQ-test'));
+  assert.ok(buildUpdateBody(lead).includes('utm_term: deck builder'));
+  // Optional gclid column only when configured.
+  assert.ok(!Object.values(v).includes('Cj0KCQ-test'));
+  const v2 = buildColumnValues(lead, load({ MONDAY_GCLID_COLUMN: 'text_gclid' }), new Date());
+  assert.strictEqual(v2.text_gclid, 'Cj0KCQ-test');
+});

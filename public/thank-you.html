@@ -5,15 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're all set | Griffin Outdoor Living</title>
 <meta name="robots" content="noindex">
+<!-- Google tag (Google Ads AW-18642107177) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18642107177"></script>
 <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18642107177');
+</script>
+<script>
+  // Count a conversion only once per real form submission (not on refresh or direct visits).
+  // The server's submissionId is used as Meta eventID and Google Ads transaction_id, for dedupe.
+  var leadId = sessionStorage.getItem('lead_event_id');
+  var leadEc = null;
+  try { leadEc = JSON.parse(sessionStorage.getItem('lead_ec') || 'null'); } catch (e) {}
+  sessionStorage.removeItem('lead_event_id');
+  sessionStorage.removeItem('lead_ec');
+
+  if (leadId) {
+    if (leadEc) {
+      var ud = {};
+      if (leadEc.email) ud.email = leadEc.email;
+      if (leadEc.phone_number) ud.phone_number = leadEc.phone_number;
+      gtag('set', 'user_data', ud);
+    }
+    gtag('event', 'conversion', { send_to: 'AW-18642107177/a3ZPCOnbkM8dEKn2n7lF', transaction_id: leadId });
+  }
+
   window.META_PIXEL_ID = '1753182275764540';
   if (window.META_PIXEL_ID !== 'PIXEL_ID') {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', window.META_PIXEL_ID); fbq('track', 'PageView');
-    // Count a Lead only once per real form submission (not on refresh or direct visits).
-    // eventID = the server's submissionId, so a future Conversions API event can be deduped.
-    var leadId = sessionStorage.getItem('lead_event_id');
-    if (leadId) { fbq('track', 'Lead', {}, { eventID: leadId }); sessionStorage.removeItem('lead_event_id'); }
+    if (leadId) fbq('track', 'Lead', {}, { eventID: leadId });
   }
 </script>
 <style>
@@ -39,6 +62,7 @@
   <p>Can't wait? Give us a call now.</p>
   <a class="btn" href="tel:+13037207777">Call (303) 720-7777</a>
 </main>
+<p style="text-align:center;font-size:13px;color:#6b6b6b;margin:0 0 30px">© Griffin Decks, LLC dba Griffin Outdoor Living · <a href="/privacy">Privacy policy</a></p>
 <script>
   const n = sessionStorage.getItem('lead_first_name');
   if (n) document.getElementById('nm').textContent = ', ' + n;

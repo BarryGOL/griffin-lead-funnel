@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Deck & Outdoor Living Design Consultation | Griffin Outdoor Living</title>
 <meta name="description" content="Custom decks, covered patios and screened porches. Book a free on-site design consultation with Griffin Outdoor Living.">
-<!-- Meta Pixel: replace PIXEL_ID before go-live -->
+<!-- Google tag (Google Ads AW-18642107177) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18642107177"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18642107177');
+</script>
+<!-- Meta Pixel -->
 <script>
   window.META_PIXEL_ID = '1753182275764540';
   if (window.META_PIXEL_ID !== 'PIXEL_ID') {
@@ -111,7 +119,7 @@
       </div>
       <label for="details">Anything else? (optional)</label><textarea id="details" name="details" placeholder="Size, materials, hot tub, shade…"></textarea>
       <input class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" name="consent" id="consent"> <span>I agree that Griffin Outdoor Living may call, text or email me about my project. Consent isn't a condition of purchase. Msg &amp; data rates may apply.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" id="consent"> <span>I agree that Griffin Outdoor Living may call, text or email me about my project. Consent isn't a condition of purchase. Msg &amp; data rates may apply. See our <a href="/privacy" target="_blank">privacy policy</a>.</span></label>
       <div class="err" data-err="consent"></div>
       <button type="submit" id="submitBtn">Book my free consultation</button>
       <div class="err" id="formErr"></div>
@@ -160,14 +168,14 @@
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Griffin Decks, LLC dba Griffin Outdoor Living · <a href="https://griffindeck.com">griffindeck.com</a></footer>
+<footer>© <span id="yr"></span> Griffin Decks, LLC dba Griffin Outdoor Living · <a href="https://griffindeck.com">griffindeck.com</a> · <a href="/privacy">Privacy policy</a></footer>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-// Carry ad tracking (UTMs, fbclid) from the ad click into the form submission.
+// Carry ad tracking (UTMs, fbclid, gclid) from the ad click into the form submission.
 const params = new URLSearchParams(location.search);
-const TRACK = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+const TRACK = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
 
 const form = document.getElementById('leadForm');
 const btn = document.getElementById('submitBtn');
@@ -189,6 +197,10 @@ form.addEventListener('submit', async (e) => {
     if (res.ok && json.ok) {
       sessionStorage.setItem('lead_first_name', data.first_name || '');
       if (json.submissionId) sessionStorage.setItem('lead_event_id', json.submissionId);
+      // For Google Ads enhanced conversions on the thank-you page (removed right after use).
+      const digits = String(data.phone || '').replace(/\D/g, '');
+      const e164 = digits.length === 10 ? '+1' + digits : (digits.length === 11 && digits[0] === '1' ? '+' + digits : '');
+      sessionStorage.setItem('lead_ec', JSON.stringify({ email: (data.email || '').trim().toLowerCase(), phone_number: e164 }));
       location.href = '/thank-you' + (location.search || '');
       return;
     }
